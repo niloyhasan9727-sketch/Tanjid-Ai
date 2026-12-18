@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="Tanjid AI is a voice-first futuristic personal assistant that automates Android actions including sending WhatsApp messages, setting alarms, opening the camera, creating daily tasks, and saving persistent user memories."
+    appfn:displayDescription="@string/app_functions_display_description" />

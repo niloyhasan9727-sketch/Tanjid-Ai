@@ -1,0 +1,6 @@
+{
+  "name": "Tanjid AI",
+  "description": "Voice-first futuristic AI assistant with Gemini Live API, live camera and screen vision, Android task automation, and cloud memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

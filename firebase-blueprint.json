@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SoulConfig": {
+      "title": "SoulConfig",
+      "description": "AI persona, voice, and bilingual configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "assistantName": { "type": "string", "description": "Assistant display name" },
+        "voiceName": { "type": "string", "enum": ["Fenrir", "Puck", "Kore", "Aoede", "Zephyr", "Charon", "Orus", "Sulafat"], "description": "Gemini Live response voice" },
+        "languageMode": { "type": "string", "enum": ["AUTO", "BN", "EN"], "description": "Preferred speech language mode" },
+        "personaDirective": { "type": "string", "description": "Core personality directive" },
+        "customInstructions": { "type": "string", "description": "Additional user system instructions" },
+        "videoFps": { "type": "integer", "description": "Video frame rate for live vision (1..2)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "assistantName", "voiceName", "languageMode", "personaDirective", "customInstructions", "videoFps", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Long-term user fact or preference remembered by Tanjid AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fact": { "type": "string", "description": "Remembered fact or preference" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "PERSONAL", "WORK", "CONTEXT"], "description": "Memory category" },
+        "source": { "type": "string", "enum": ["MANUAL", "VOICE", "CHAT"], "description": "Where the memory originated" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "fact", "category", "source", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation log entry across voice, text, vision, and automated device actions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT", "ACTION"], "description": "Message sender role" },
+        "content": { "type": "string", "description": "Message or transcript text" },
+        "inputMode": { "type": "string", "enum": ["TEXT", "VOICE", "VISION", "SYSTEM"], "description": "Modality used" },
+        "actionName": { "type": "string", "description": "Optional executed AppFunction/tool name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" }
+      },
+      "required": ["userId", "role", "content", "inputMode", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Daily task item displayed in the HUD and controllable by voice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "title": { "type": "string", "description": "Task title" },
+        "notes": { "type": "string", "description": "Optional notes" },
+        "completed": { "type": "boolean", "description": "Completion flag" },
+        "priority": { "type": "string", "enum": ["HIGH", "NORMAL", "LOW"], "description": "Task priority" },
+        "dueLabel": { "type": "string", "description": "Optional due time or label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "completed", "priority", "createdAt", "updatedAt"]
+    },
+    "HeadlineItem": {
+      "title": "HeadlineItem",
+      "description": "AI-synthesized daily briefing headline item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "title": { "type": "string", "description": "Headline title" },
+        "summary": { "type": "string", "description": "Brief summary" },
+        "category": { "type": "string", "description": "Topic category" },
+        "dateKey": { "type": "string", "description": "Date key YYYY-MM-DD" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" }
+      },
+      "required": ["userId", "title", "summary", "category", "dateKey", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SoulConfig" },
+      "description": "User Soul & voice settings"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Saved user memories"
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversation history log"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Today's tasks"
+    },
+    "/users/{userId}/headlines/{headlineId}": {
+      "schema": { "$ref": "#/entities/HeadlineItem" },
+      "description": "AI daily briefing headlines"
+    }
+  }
+}

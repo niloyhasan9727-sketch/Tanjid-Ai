@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Tanjid AI</string>
+    <string name="app_functions_display_description">Voice-first automation for WhatsApp messages, alarms, camera, tasks, and personal memory.</string>
+    <string name="hud_subtitle">VOICE-FIRST NEURAL HUD</string>
+    <string name="btn_live_camera">LIVE CAMERA</string>
+    <string name="btn_share_screen">SHARE SCREEN</string>
+    <string name="btn_stop_ai">STOP AI</string>
+    <string name="module_memory">MEMORY</string>
+    <string name="module_chat">CHAT</string>
+    <string name="module_soul">SOUL</string>
+    <string name="module_settings">SETTINGS</string>
+    <string name="card_today_headlines">TODAY HEADLINES</string>
+    <string name="card_today_tasks">TODAY TASKS</string>
+    <string name="auth_title">TANJID AI</string>
+    <string name="auth_tagline">Bilingual Voice · Live Vision · Neural Task Core</string>
+    <string name="auth_cta">Sign in with Google</string>
+    <string name="screen_share_channel_name">Tanjid AI Screen Vision</string>
+    <string name="screen_share_notif_title">Tanjid AI Screen Share Active</string>
+    <string name="screen_share_notif_body">Streaming live screen frames to Gemini vision core.</string>
+</resources>
